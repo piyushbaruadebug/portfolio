@@ -111,7 +111,6 @@ export const HeroScene: React.FC = () => {
   const textBotRef = useRef<HTMLHeadingElement>(null);
   const subjectRef = useRef<HTMLDivElement>(null);
   const subjectImgRef = useRef<HTMLImageElement>(null);
-  const studioLightRef = useRef<HTMLDivElement>(null);
   const aboutSectionRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -208,7 +207,6 @@ export const HeroScene: React.FC = () => {
       <div className="hero-stage">
         {/* Radiant Studio Backlight - Illuminates the background */}
         <div
-          ref={studioLightRef}
           className="hero-studio-backlight"
           style={{
             position: 'absolute',
