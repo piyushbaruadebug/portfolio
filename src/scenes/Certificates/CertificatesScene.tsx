@@ -9,8 +9,6 @@ import {
   X,
   ChevronLeft,
   ChevronRight,
-  Shield,
-  Sparkles,
 } from 'lucide-react';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -121,19 +119,25 @@ export const CertificatesScene: React.FC = () => {
   const [filter, setFilter] = useState<'all' | 'cyber' | 'ai'>('all');
   const [activeModalCert, setActiveModalCert] = useState<CertificateItem | null>(null);
   const [touchStartX, setTouchStartX] = useState<number | null>(null);
-  const [isHovered, setIsHovered] = useState<boolean>(false);
 
   const filteredCerts =
     filter === 'all'
       ? CERTIFICATES_DATA
       : CERTIFICATES_DATA.filter((c) => c.category === filter);
 
-  // Clamp active index when filtered list changes
-  useEffect(() => {
-    if (activeIndex >= filteredCerts.length) {
-      setActiveIndex(Math.max(0, Math.floor((filteredCerts.length - 1) / 2)));
-    }
-  }, [filter, filteredCerts.length, activeIndex]);
+  const safeActiveIndex =
+    activeIndex >= filteredCerts.length
+      ? Math.max(0, Math.floor((filteredCerts.length - 1) / 2))
+      : activeIndex;
+
+  const handleFilterChange = (nextFilter: 'all' | 'cyber' | 'ai') => {
+    const nextList =
+      nextFilter === 'all'
+        ? CERTIFICATES_DATA
+        : CERTIFICATES_DATA.filter((c) => c.category === nextFilter);
+    setFilter(nextFilter);
+    setActiveIndex(Math.max(0, Math.floor((nextList.length - 1) / 2)));
+  };
 
   const handlePrev = useCallback(() => {
     setActiveIndex((prev) => (prev > 0 ? prev - 1 : filteredCerts.length - 1));
@@ -229,19 +233,19 @@ export const CertificatesScene: React.FC = () => {
 
           <div className="flex flex-wrap items-center gap-4 sm:gap-6 font-mono text-xs sm:text-sm tracking-[0.2em] uppercase text-neutral-400">
             <span
-              onClick={() => setFilter('all')}
+              onClick={() => handleFilterChange('all')}
               className={`${filter === 'all' ? 'text-white font-semibold' : 'hover:text-white'} cursor-pointer transition-colors`}
             >
               ALL CREDENTIALS
             </span>
             <span
-              onClick={() => setFilter('cyber')}
+              onClick={() => handleFilterChange('cyber')}
               className={`${filter === 'cyber' ? 'text-white font-semibold' : 'hover:text-white'} cursor-pointer transition-colors`}
             >
               CYBER DEFENSE
             </span>
             <span
-              onClick={() => setFilter('ai')}
+              onClick={() => handleFilterChange('ai')}
               className={`${filter === 'ai' ? 'text-white font-semibold' : 'hover:text-white'} cursor-pointer transition-colors`}
             >
               AI SYSTEMS
@@ -255,8 +259,6 @@ export const CertificatesScene: React.FC = () => {
         <div
           ref={stageRef}
           className="cert-3d-stage overflow-visible"
-          onMouseEnter={() => setIsHovered(true)}
-          onMouseLeave={() => setIsHovered(false)}
         >
           {/* Side HUD Annotation Typography (Matching Reference UI) */}
           <div className="hidden xl:flex flex-col justify-start absolute left-0 top-12 bottom-12 z-20 pointer-events-none">
@@ -293,7 +295,7 @@ export const CertificatesScene: React.FC = () => {
           {/* 3D Curved Arc of Floating Holographic Cards */}
           <div className="cert-3d-arc">
             {filteredCerts.map((cert, index) => {
-              const offset = index - activeIndex;
+              const offset = index - safeActiveIndex;
               const isActive = offset === 0;
 
               // 3D Cylindrical Arc Math
@@ -451,7 +453,7 @@ export const CertificatesScene: React.FC = () => {
                 key={c.id}
                 onClick={() => setActiveIndex(i)}
                 className={`flex items-center gap-1.5 px-3 py-1 rounded-full transition-all cursor-pointer border ${
-                  i === activeIndex
+                  i === safeActiveIndex
                     ? 'bg-red-600 border-red-500 text-white font-bold shadow-[0_0_15px_rgba(229,9,20,0.6)] scale-105'
                     : 'bg-black/60 border-white/10 text-neutral-400 hover:border-red-500/40 hover:text-white'
                 }`}

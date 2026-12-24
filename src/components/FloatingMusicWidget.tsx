@@ -10,12 +10,13 @@ export const FloatingMusicWidget: React.FC<FloatingMusicWidgetProps> = ({
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
   const [volume, setVolume] = useState<number>(0.75);
+  const volumeRef = useRef<number>(volume);
   const manuallyPausedRef = useRef<boolean>(false);
 
   useEffect(() => {
     const audio = new Audio(src);
     audio.loop = true;
-    audio.volume = volume;
+    audio.volume = volumeRef.current;
     audio.preload = 'none';
     audioRef.current = audio;
 
@@ -68,6 +69,7 @@ export const FloatingMusicWidget: React.FC<FloatingMusicWidgetProps> = ({
   const handleVolumeChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const newVol = parseFloat(e.target.value);
     setVolume(newVol);
+    volumeRef.current = newVol;
     if (audioRef.current) {
       audioRef.current.volume = newVol;
     }

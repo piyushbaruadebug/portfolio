@@ -150,8 +150,8 @@ export const ProjectUniverseScene: React.FC = () => {
 
         {/* Cinematic Compositions List */}
         <div className="project-composition-list">
-          {PROJECTS_DATA.map((project, index) => (
-            <ProjectPlate key={project.id} project={project} index={index} />
+          {PROJECTS_DATA.map((project) => (
+            <ProjectPlate key={project.id} project={project} />
           ))}
         </div>
       </div>

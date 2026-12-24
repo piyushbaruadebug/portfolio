@@ -118,7 +118,7 @@ export const WebGLCanvas: React.FC<WebGLCanvasProps> = ({ currentScene }) => {
 
     // Animation Loop
     let animationId: number;
-    let clock = new THREE.Clock();
+    const clock = new THREE.Clock();
 
     const animate = () => {
       animationId = requestAnimationFrame(animate);

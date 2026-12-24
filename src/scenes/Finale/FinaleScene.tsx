@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Mail, Linkedin, Github, Instagram } from 'lucide-react';
+import { Mail, Linkedin, Github, Instagram, ArrowUp } from 'lucide-react';
 import { DispatchModal } from '../../components/DispatchModal';
 
 interface FinaleSceneProps {
@@ -197,6 +197,14 @@ export const FinaleScene: React.FC<FinaleSceneProps> = ({ onResetScene }) => {
           <p className="font-mono text-[11px] text-neutral-600">
             © 2026 PIYUSH BARUA. ALL RIGHTS RESERVED.
           </p>
+          <button
+            type="button"
+            onClick={onResetScene}
+            className="interactive inline-flex items-center gap-1.5 font-mono text-[11px] text-neutral-400 hover:text-white transition-colors uppercase tracking-widest cursor-pointer"
+          >
+            <span>REPLAY REEL</span>
+            <ArrowUp className="w-3.5 h-3.5" />
+          </button>
         </div>
       </div>
     </section>

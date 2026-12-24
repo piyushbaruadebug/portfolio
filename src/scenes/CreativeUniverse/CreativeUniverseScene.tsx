@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import {
-  Brain,
   Zap,
   Box,
   Eye,
@@ -14,7 +13,6 @@ import {
   Database,
   Shield,
   GitBranch,
-  FileCode,
   Monitor,
   Activity,
   Send,
