@@ -77,6 +77,8 @@ export const CinematicHUD: React.FC<CinematicHUDProps> = ({
           ].map((item) => (
             <button
               key={item.id}
+              type="button"
+              aria-current={currentScene === item.id ? 'step' : undefined}
               onClick={() => onNavigateScene(item.id)}
               className={`interactive hud-nav-btn ${
                 currentScene === item.id ? 'active' : ''

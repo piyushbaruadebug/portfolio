@@ -232,6 +232,7 @@ export const EducationScene: React.FC = () => {
           <div className="flex flex-wrap items-center gap-4 sm:gap-6 font-mono text-xs sm:text-sm tracking-[0.2em] uppercase text-neutral-400">
             <button
               type="button"
+              aria-pressed={activeFilter === 'all'}
               onClick={() => setActiveFilter('all')}
               className={`transition-colors cursor-pointer ${
                 activeFilter === 'all' ? 'text-white font-semibold' : 'hover:text-white'
@@ -241,6 +242,7 @@ export const EducationScene: React.FC = () => {
             </button>
             <button
               type="button"
+              aria-pressed={activeFilter === 'ug'}
               onClick={() => setActiveFilter('ug')}
               className={`transition-colors cursor-pointer ${
                 activeFilter === 'ug' ? 'text-white font-semibold' : 'hover:text-white'
@@ -250,6 +252,7 @@ export const EducationScene: React.FC = () => {
             </button>
             <button
               type="button"
+              aria-pressed={activeFilter === 'isc'}
               onClick={() => setActiveFilter('isc')}
               className={`transition-colors cursor-pointer ${
                 activeFilter === 'isc' ? 'text-white font-semibold' : 'hover:text-white'
@@ -259,6 +262,7 @@ export const EducationScene: React.FC = () => {
             </button>
             <button
               type="button"
+              aria-pressed={activeFilter === 'icse'}
               onClick={() => setActiveFilter('icse')}
               className={`transition-colors cursor-pointer ${
                 activeFilter === 'icse' ? 'text-white font-semibold' : 'hover:text-white'

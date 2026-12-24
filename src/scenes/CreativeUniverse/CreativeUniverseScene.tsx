@@ -316,6 +316,7 @@ export const CreativeUniverseScene: React.FC = () => {
           <div className="flex flex-wrap items-center gap-4 sm:gap-6 font-mono text-xs sm:text-sm tracking-[0.2em] uppercase text-neutral-400">
             <button
               type="button"
+              aria-pressed={activeFilter === 'all'}
               onClick={() => setActiveFilter('all')}
               className={`transition-colors cursor-pointer ${
                 activeFilter === 'all' ? 'text-white font-semibold' : 'hover:text-white'
@@ -325,6 +326,7 @@ export const CreativeUniverseScene: React.FC = () => {
             </button>
             <button
               type="button"
+              aria-pressed={activeFilter === 'core'}
               onClick={() => setActiveFilter('core')}
               className={`transition-colors cursor-pointer ${
                 activeFilter === 'core' ? 'text-white font-semibold' : 'hover:text-white'
@@ -334,6 +336,7 @@ export const CreativeUniverseScene: React.FC = () => {
             </button>
             <button
               type="button"
+              aria-pressed={activeFilter === 'security'}
               onClick={() => setActiveFilter('security')}
               className={`transition-colors cursor-pointer ${
                 activeFilter === 'security' ? 'text-white font-semibold' : 'hover:text-white'
@@ -343,6 +346,7 @@ export const CreativeUniverseScene: React.FC = () => {
             </button>
             <button
               type="button"
+              aria-pressed={activeFilter === 'ai'}
               onClick={() => setActiveFilter('ai')}
               className={`transition-colors cursor-pointer ${
                 activeFilter === 'ai' ? 'text-white font-semibold' : 'hover:text-white'

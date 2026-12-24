@@ -89,6 +89,7 @@ export const ChronoClock: React.FC<ChronoClockProps> = ({
       <svg
         ref={svgRef}
         viewBox="0 0 400 400"
+        aria-label="Chronological timeline dial"
         className="chrono-dial-svg select-none"
         onPointerDown={handlePointerDown}
       >
@@ -164,9 +165,20 @@ export const ChronoClock: React.FC<ChronoClockProps> = ({
           return (
             <g
               key={year}
+              role="button"
+              tabIndex={0}
+              aria-label={`Select year ${year}`}
+              aria-pressed={isSelected}
               onClick={(e) => {
                 e.stopPropagation();
                 onSelectYear(year);
+              }}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  onSelectYear(year);
+                }
               }}
               className="cursor-pointer"
             >
