@@ -232,24 +232,23 @@ export const CertificatesScene: React.FC = () => {
           </p>
 
           <div className="flex flex-wrap items-center gap-4 sm:gap-6 font-mono text-xs sm:text-sm tracking-[0.2em] uppercase text-neutral-400">
-            <span
-              onClick={() => handleFilterChange('all')}
-              className={`${filter === 'all' ? 'text-white font-semibold' : 'hover:text-white'} cursor-pointer transition-colors`}
-            >
-              ALL CREDENTIALS
-            </span>
-            <span
-              onClick={() => handleFilterChange('cyber')}
-              className={`${filter === 'cyber' ? 'text-white font-semibold' : 'hover:text-white'} cursor-pointer transition-colors`}
-            >
-              CYBER DEFENSE
-            </span>
-            <span
-              onClick={() => handleFilterChange('ai')}
-              className={`${filter === 'ai' ? 'text-white font-semibold' : 'hover:text-white'} cursor-pointer transition-colors`}
-            >
-              AI SYSTEMS
-            </span>
+            {(
+              [
+                { id: 'all', label: 'ALL CREDENTIALS' },
+                { id: 'cyber', label: 'CYBER DEFENSE' },
+                { id: 'ai', label: 'AI SYSTEMS' },
+              ] as const
+            ).map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                aria-pressed={filter === tab.id}
+                onClick={() => handleFilterChange(tab.id)}
+                className={`${filter === tab.id ? 'text-white font-semibold' : 'hover:text-white'} cursor-pointer transition-colors`}
+              >
+                {tab.label}
+              </button>
+            ))}
           </div>
         </div>
 
@@ -310,11 +309,26 @@ export const CertificatesScene: React.FC = () => {
               return (
                 <div
                   key={cert.id}
+                  role="button"
+                  tabIndex={opacity === 0 ? -1 : 0}
+                  aria-hidden={opacity === 0 ? true : undefined}
+                  aria-label={`${cert.title} — ${cert.issuer}${isActive ? ' (inspect document)' : ' (focus card)'}`}
                   onClick={() => {
                     if (isActive) {
                       setActiveModalCert(cert);
                     } else {
                       setActiveIndex(index);
+                    }
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.target !== e.currentTarget) return;
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      if (isActive) {
+                        setActiveModalCert(cert);
+                      } else {
+                        setActiveIndex(index);
+                      }
                     }
                   }}
                   onMouseMove={handleCardMouseMove}
