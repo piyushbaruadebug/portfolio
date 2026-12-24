@@ -1,14 +1,13 @@
 import React, { useRef } from 'react';
 import { ProjectItem } from '../../types';
-import { ExternalLink, Github, Shield, Terminal, ArrowUpRight } from 'lucide-react';
+import { Github, ArrowUpRight } from 'lucide-react';
 import gsap from 'gsap';
 
 interface ProjectPlateProps {
   project: ProjectItem;
-  index: number;
 }
 
-export const ProjectPlate: React.FC<ProjectPlateProps> = ({ project, index }) => {
+export const ProjectPlate: React.FC<ProjectPlateProps> = ({ project }) => {
   const cardRef = useRef<HTMLDivElement>(null);
   const visualRef = useRef<HTMLDivElement>(null);
 

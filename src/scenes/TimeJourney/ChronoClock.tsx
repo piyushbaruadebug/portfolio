@@ -21,19 +21,19 @@ export const ChronoClock: React.FC<ChronoClockProps> = ({
   onSelectYear,
 }) => {
   const svgRef = useRef<SVGSVGElement>(null);
+  const needleRef = useRef<SVGGElement>(null);
   const anglePerItem = 360 / years.length;
   const activeIndex = years.indexOf(activeYear);
 
-  const [rotation, setRotation] = useState<number>(() => {
-    const idx = years.indexOf(activeYear);
-    return idx >= 0 ? idx * anglePerItem : 0;
-  });
+  const rotationRef = useRef<number>(activeIndex >= 0 ? activeIndex * anglePerItem : 0);
   const [isDragging, setIsDragging] = useState<boolean>(false);
 
   useEffect(() => {
-    if (activeIndex !== -1) {
+    if (activeIndex !== -1 && needleRef.current) {
       const targetBase = activeIndex * anglePerItem;
-      setRotation((prev) => getShortestRotation(prev, targetBase));
+      const nextRotation = getShortestRotation(rotationRef.current, targetBase);
+      rotationRef.current = nextRotation;
+      needleRef.current.setAttribute('transform', `rotate(${nextRotation} 200 200)`);
     }
   }, [activeIndex, anglePerItem]);
 
@@ -50,15 +50,15 @@ export const ChronoClock: React.FC<ChronoClockProps> = ({
 
     // Snap to closest year
     const index = Math.round(theta / anglePerItem) % years.length;
-    const targetBase = index * anglePerItem;
     onSelectYear(years[index]);
-    setRotation((prev) => getShortestRotation(prev, targetBase));
   };
 
   const handlePointerDown = (e: React.PointerEvent) => {
     try {
       (e.currentTarget as Element).setPointerCapture(e.pointerId);
-    } catch {}
+    } catch {
+      // Ignore synthetic events without active pointer capture
+    }
     setIsDragging(true);
     calculateAngleFromPoint(e.clientX, e.clientY);
   };
@@ -71,8 +71,12 @@ export const ChronoClock: React.FC<ChronoClockProps> = ({
   const handlePointerUp = (e: React.PointerEvent) => {
     setIsDragging(false);
     try {
-      (e.currentTarget as Element).releasePointerCapture(e.pointerId);
-    } catch {}
+      if ((e.currentTarget as Element).hasPointerCapture?.(e.pointerId)) {
+        (e.currentTarget as Element).releasePointerCapture(e.pointerId);
+      }
+    } catch {
+      // Ignore synthetic events without active pointer capture
+    }
   };
 
   return (
@@ -119,7 +123,7 @@ export const ChronoClock: React.FC<ChronoClockProps> = ({
         />
 
         {/* Rotating Clock Long Needle */}
-        <g transform={`rotate(${rotation} 200 200)`} className="transition-transform duration-500 ease-out">
+        <g ref={needleRef} className="transition-transform duration-500 ease-out">
           <line
             x1="200"
             y1="200"
