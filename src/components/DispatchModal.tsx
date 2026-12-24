@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { X, Mail, Copy, Check, ExternalLink, Send } from 'lucide-react';
 
 const WhatsAppIcon: React.FC<{ className?: string }> = ({ className = 'w-3.5 h-3.5' }) => (
@@ -14,20 +14,40 @@ interface DispatchModalProps {
 
 export const DispatchModal: React.FC<DispatchModalProps> = ({ isOpen, onClose }) => {
   const [copied, setCopied] = useState(false);
+  const [copyFailed, setCopyFailed] = useState(false);
   const [senderName, setSenderName] = useState('');
   const [senderEmail, setSenderEmail] = useState('');
   const [message, setMessage] = useState('');
   const [isSending, setIsSending] = useState(false);
   const [sent, setSent] = useState(false);
+  const copyTimerRef = useRef<number | null>(null);
+  const sendTimerRef = useRef<number | null>(null);
+  const sentTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current);
+      if (sendTimerRef.current !== null) window.clearTimeout(sendTimerRef.current);
+      if (sentTimerRef.current !== null) window.clearTimeout(sentTimerRef.current);
+    };
+  }, []);
 
   if (!isOpen) return null;
 
   const emailAddress = 'piyushbarua9@gmail.com';
 
-  const handleCopyEmail = () => {
-    navigator.clipboard.writeText(emailAddress);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+  const handleCopyEmail = async () => {
+    if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current);
+    try {
+      await navigator.clipboard.writeText(emailAddress);
+      setCopyFailed(false);
+      setCopied(true);
+      copyTimerRef.current = window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
+      setCopyFailed(true);
+      copyTimerRef.current = window.setTimeout(() => setCopyFailed(false), 2500);
+    }
   };
 
   const handleOpenGmail = () => {
@@ -43,13 +63,15 @@ export const DispatchModal: React.FC<DispatchModalProps> = ({ isOpen, onClose })
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (sendTimerRef.current !== null) window.clearTimeout(sendTimerRef.current);
+    if (sentTimerRef.current !== null) window.clearTimeout(sentTimerRef.current);
     setIsSending(true);
 
-    setTimeout(() => {
+    sendTimerRef.current = window.setTimeout(() => {
       setIsSending(false);
       setSent(true);
       handleOpenGmail();
-      setTimeout(() => {
+      sentTimerRef.current = window.setTimeout(() => {
         setSent(false);
       }, 4000);
     }, 600);
@@ -101,6 +123,8 @@ export const DispatchModal: React.FC<DispatchModalProps> = ({ isOpen, onClose })
                     <Check className="w-3 h-3 text-green-400" />
                     <span className="text-green-400">Copied</span>
                   </>
+                ) : copyFailed ? (
+                  <span className="text-red-400">Failed</span>
                 ) : (
                   <>
                     <Copy className="w-3 h-3 text-neutral-400" />
