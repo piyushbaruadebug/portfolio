@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -105,7 +105,49 @@ const AboutCard: React.FC<AboutCardProps> = ({
   );
 };
 
+type HeroTab = 'biography' | 'research' | 'architecture';
+
+const HERO_DOSSIERS: Record<HeroTab, AboutCardProps> = {
+  biography: {
+    title: 'Piyush Barua',
+    role: 'Full Stack Developer',
+    description:
+      'I am a Full Stack Systems Engineer and Cybersecurity Researcher based at Guru Nanak Institute of Technology (GNIT). My work unites uncompromising distributed backend stability with defensive network forensics, heuristic machine learning, and cinematic design systems.',
+    metrics: [
+      { label: 'AFFILIATION', value: 'Student of GNIT' },
+      { label: 'SPECIALIZATION', value: 'Full Stack & Threat Resilience' },
+      { label: 'LOCATION', value: 'Kolkata, IN (22.57°N, 88.36°E)' },
+    ],
+    tags: ['Full Stack', 'Cybersecurity', 'GNIT Student', 'Fintech Systems', 'Network Forensics'],
+  },
+  research: {
+    title: 'GNIT Research Labs',
+    role: 'Cybersecurity & Threat Forensics',
+    description:
+      'Focused on defensive network telemetry, packet dissection, phishing payload heuristics, and cryptographic entropy analysis. Hands-on security auditing across Linux hardening, IAM architecture, and vulnerability remediation.',
+    metrics: [
+      { label: 'FOCUS', value: 'Network Forensics & Heuristics' },
+      { label: 'ENVIRONMENT', value: 'Kali Linux · Wireshark · Sandbox' },
+      { label: 'ACCREDITATION', value: 'Thiranex · Deloitte · TATA' },
+    ],
+    tags: ['Threat Defense', 'Packet Analysis', 'Entropy Analysis', 'IAM', 'Hardening'],
+  },
+  architecture: {
+    title: 'System Architecture',
+    role: 'Full Stack & Creative Engineering',
+    description:
+      'Designing high-throughput React and TypeScript applications paired with Node.js/Express REST services, SQL persistence, LLM pipelines (Groq / Llama 3.3), and GPU-accelerated Three.js + GSAP interactive interfaces.',
+    metrics: [
+      { label: 'FRONTEND', value: 'React 19 · TypeScript · Three.js' },
+      { label: 'BACKEND', value: 'Node.js · Express · REST · JWT' },
+      { label: 'AI PIPELINES', value: 'LLMs · Groq · OCR · Vision' },
+    ],
+    tags: ['React 19', 'TypeScript', 'Node.js', 'WebGL', 'GSAP', 'REST APIs'],
+  },
+};
+
 export const HeroScene: React.FC = () => {
+  const [activeTab, setActiveTab] = useState<HeroTab>('biography');
   const containerRef = useRef<HTMLDivElement>(null);
   const textTopRef = useRef<HTMLHeadingElement>(null);
   const textBotRef = useRef<HTMLHeadingElement>(null);
@@ -280,26 +322,32 @@ export const HeroScene: React.FC = () => {
             BASIC FULL STACK · CYBER SECURITY FROM GNIT
           </p>
 
-          <div className="flex items-center gap-4 sm:gap-6 font-mono text-xs sm:text-sm tracking-[0.2em] uppercase text-neutral-400">
-            <span className="text-white font-semibold cursor-pointer">BIOGRAPHY</span>
-            <span className="hover:text-white cursor-pointer transition-colors">RESEARCH LABS</span>
-            <span className="hover:text-white cursor-pointer transition-colors">SYSTEM ARCHITECTURE</span>
+          <div className="flex flex-wrap items-center gap-4 sm:gap-6 font-mono text-xs sm:text-sm tracking-[0.2em] uppercase text-neutral-400">
+            {(
+              [
+                { id: 'biography', label: 'BIOGRAPHY' },
+                { id: 'research', label: 'RESEARCH LABS' },
+                { id: 'architecture', label: 'SYSTEM ARCHITECTURE' },
+              ] as const
+            ).map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                aria-pressed={activeTab === tab.id}
+                onClick={() => setActiveTab(tab.id)}
+                className={`cursor-pointer transition-colors ${
+                  activeTab === tab.id ? 'text-white font-semibold' : 'hover:text-white'
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
           </div>
         </div>
 
         {/* About Dossier - Focused Single Feature Card */}
         <div className="max-w-4xl">
-          <AboutCard
-            title="Piyush Barua"
-            role="Full Stack Developer"
-            description="I am a Full Stack Systems Engineer and Cybersecurity Researcher based at Guru Nanak Institute of Technology (GNIT). My work unites uncompromising distributed backend stability with defensive network forensics, heuristic machine learning, and cinematic design systems."
-            metrics={[
-              { label: 'AFFILIATION', value: 'Student of GNIT' },
-              { label: 'SPECIALIZATION', value: 'Full Stack & Threat Resilience' },
-              { label: 'LOCATION', value: 'Kolkata, IN (22.57°N, 88.36°E)' },
-            ]}
-            tags={['Full Stack', 'Cybersecurity', 'GNIT Student', 'Fintech Systems', 'Network Forensics']}
-          />
+          <AboutCard {...HERO_DOSSIERS[activeTab]} />
         </div>
       </div>
     </section>

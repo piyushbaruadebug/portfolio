@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { Mail, Linkedin, Github, Instagram, ArrowUp } from 'lucide-react';
 import { DispatchModal } from '../../components/DispatchModal';
 
@@ -14,6 +14,8 @@ const WhatsAppIcon: React.FC<{ className?: string }> = ({ className = 'w-4 h-4' 
 
 export const FinaleScene: React.FC<FinaleSceneProps> = ({ onResetScene }) => {
   const [isDispatchModalOpen, setIsDispatchModalOpen] = useState(false);
+  const channelsRef = useRef<HTMLDivElement>(null);
+  const creditsRef = useRef<HTMLDivElement>(null);
   return (
     <section id="finale" className="scene-finale">
       <div className="max-w-7xl mx-auto w-full">
@@ -31,11 +33,35 @@ export const FinaleScene: React.FC<FinaleSceneProps> = ({ onResetScene }) => {
             {`"I did it for me. I liked it. I was good at it."`}
           </p>
 
-          <div className="flex items-center gap-4 sm:gap-6 font-mono text-xs sm:text-sm tracking-[0.2em] uppercase text-neutral-400">
-            <span className="text-white font-semibold cursor-pointer">DIRECT DISPATCH</span>
-            <span className="hover:text-white cursor-pointer transition-colors">CREDITS</span>
-            <span className="hover:text-white cursor-pointer transition-colors">CHANNELS</span>
-            <span className="hover:text-white cursor-pointer transition-colors">END OF REEL</span>
+          <div className="flex flex-wrap items-center gap-4 sm:gap-6 font-mono text-xs sm:text-sm tracking-[0.2em] uppercase text-neutral-400">
+            <button
+              type="button"
+              onClick={() => setIsDispatchModalOpen(true)}
+              className="text-white font-semibold cursor-pointer hover:text-red-400 transition-colors"
+            >
+              DIRECT DISPATCH
+            </button>
+            <button
+              type="button"
+              onClick={() => creditsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' })}
+              className="hover:text-white cursor-pointer transition-colors"
+            >
+              CREDITS
+            </button>
+            <button
+              type="button"
+              onClick={() => channelsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' })}
+              className="hover:text-white cursor-pointer transition-colors"
+            >
+              CHANNELS
+            </button>
+            <button
+              type="button"
+              onClick={onResetScene}
+              className="hover:text-white cursor-pointer transition-colors"
+            >
+              END OF REEL
+            </button>
           </div>
 
 
@@ -44,7 +70,7 @@ export const FinaleScene: React.FC<FinaleSceneProps> = ({ onResetScene }) => {
 
 
         {/* Action Direct Channels */}
-        <div className="my-10 p-8 md:p-12 rounded-2xl bg-neutral-950/80 border border-white/10 backdrop-blur-xl flex flex-col md:flex-row justify-between items-start md:items-center gap-8">
+        <div ref={channelsRef} className="my-10 p-8 md:p-12 rounded-2xl bg-neutral-950/80 border border-white/10 backdrop-blur-xl flex flex-col md:flex-row justify-between items-start md:items-center gap-8">
           <div>
             <span className="font-mono text-xs text-red-500 uppercase tracking-widest block mb-2">
               INITIATE TRANSMISSION
@@ -127,7 +153,7 @@ export const FinaleScene: React.FC<FinaleSceneProps> = ({ onResetScene }) => {
         />
 
         {/* Film Credits Grid */}
-        <div className="finale-credits-grid">
+        <div ref={creditsRef} className="finale-credits-grid">
           <div>
             <span className="font-mono text-[10px] text-neutral-500 tracking-widest block mb-2">
               EXECUTIVE PRODUCER
