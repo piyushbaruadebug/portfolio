@@ -63,9 +63,15 @@
 }
 
 .hud-nav {
-  display: flex !important;
-  align-items: center !important;
-  gap: 8px !important;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+@media (max-width: 1023px) {
+  .hud-nav {
+    display: none;
+  }
 }
 
 .hud-nav-btn {
@@ -166,7 +172,7 @@
 ---------------------------------------------------- */
 .scene-hero {
   position: relative;
-  width: 100vw;
+  width: 100%;
   min-height: 100vh;
   overflow: hidden;
   background-color: var(--color-void);
@@ -261,7 +267,7 @@
 ---------------------------------------------------- */
 .scene-tools-universe {
   position: relative;
-  width: 100vw;
+  width: 100%;
   min-height: 100vh;
   background: #060608;
   color: #ffffff;
@@ -474,7 +480,7 @@
 ---------------------------------------------------- */
 .scene-chrono {
   position: relative;
-  width: 100vw;
+  width: 100%;
   min-height: 100vh;
   padding: clamp(80px, 10vh, 140px) clamp(20px, 5vw, 100px);
   background: #050505;
@@ -526,7 +532,7 @@
 ---------------------------------------------------- */
 .scene-projects {
   position: relative;
-  width: 100vw;
+  width: 100%;
   min-height: 100vh;
   padding: clamp(80px, 12vh, 160px) clamp(20px, 5vw, 100px);
   background: #030303;
@@ -604,7 +610,7 @@
 ---------------------------------------------------- */
 .scene-finale {
   position: relative;
-  width: 100vw;
+  width: 100%;
   min-height: 100vh;
   padding: clamp(100px, 15vh, 200px) clamp(20px, 5vw, 100px) 60px;
   background: radial-gradient(circle at 50% 80%, #180204 0%, #000000 70%);

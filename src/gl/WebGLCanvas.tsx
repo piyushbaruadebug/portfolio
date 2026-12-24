@@ -163,6 +163,8 @@ export const WebGLCanvas: React.FC<WebGLCanvasProps> = ({ currentScene }) => {
       renderer.dispose();
       geometry.dispose();
       material.dispose();
+      particleTexture.dispose();
+      gridHelper.dispose();
       if (container.contains(renderer.domElement)) {
         container.removeChild(renderer.domElement);
       }

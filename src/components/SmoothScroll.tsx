@@ -5,7 +5,12 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
-export const SmoothScroll: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+interface SmoothScrollProps {
+  children: React.ReactNode;
+  onLenisReady?: (lenis: Lenis | null) => void;
+}
+
+export const SmoothScroll: React.FC<SmoothScrollProps> = ({ children, onLenisReady }) => {
   useEffect(() => {
     const lenis = new Lenis({
       duration: 1.2,
@@ -17,6 +22,7 @@ export const SmoothScroll: React.FC<{ children: React.ReactNode }> = ({ children
       touchMultiplier: 1.5,
     });
 
+    onLenisReady?.(lenis);
     lenis.on('scroll', ScrollTrigger.update);
 
     const updateLenis = (time: number) => {
@@ -27,10 +33,11 @@ export const SmoothScroll: React.FC<{ children: React.ReactNode }> = ({ children
     gsap.ticker.lagSmoothing(0);
 
     return () => {
+      onLenisReady?.(null);
       gsap.ticker.remove(updateLenis);
       lenis.destroy();
     };
-  }, []);
+  }, [onLenisReady]);
 
   return <>{children}</>;
 };

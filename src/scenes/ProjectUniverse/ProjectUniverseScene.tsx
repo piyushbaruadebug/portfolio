@@ -1,7 +1,10 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ProjectPlate } from './ProjectPlate';
 import { ProjectItem } from '../../types';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const PROJECTS_DATA: ProjectItem[] = [
   {
@@ -91,8 +94,23 @@ const PROJECTS_DATA: ProjectItem[] = [
   },
 ];
 
+type ProjectFilter = 'all' | 'fintech' | 'cybersecurity' | 'ai';
+
 export const ProjectUniverseScene: React.FC = () => {
   const containerRef = useRef<HTMLDivElement>(null);
+  const [activeFilter, setActiveFilter] = useState<ProjectFilter>('all');
+
+  const filteredProjects = PROJECTS_DATA.filter((project) => {
+    if (activeFilter === 'all') return true;
+    if (activeFilter === 'fintech') return project.category.includes('FINTECH');
+    if (activeFilter === 'cybersecurity') {
+      return ['password-checker', 'phishing-detector', 'cyber-lab'].includes(project.id);
+    }
+    if (activeFilter === 'ai') {
+      return project.category.includes('NLP') || project.tags.includes('Heuristics');
+    }
+    return true;
+  });
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -118,8 +136,9 @@ export const ProjectUniverseScene: React.FC = () => {
       });
     }, containerRef);
 
+    ScrollTrigger.refresh();
     return () => ctx.revert();
-  }, []);
+  }, [activeFilter]);
 
   return (
     <section id="projects" ref={containerRef} className="scene-projects">
@@ -138,11 +157,27 @@ export const ProjectUniverseScene: React.FC = () => {
             EXPLORE MISSION ARTIFACTS · LIVE DEPLOYMENTS · SOURCE REPOSITORIES
           </p>
 
-          <div className="flex items-center gap-4 sm:gap-6 font-mono text-xs sm:text-sm tracking-[0.2em] uppercase text-neutral-400">
-            <span className="text-white font-semibold cursor-pointer">ALL MISSIONS</span>
-            <span className="hover:text-white cursor-pointer transition-colors">FINTECH</span>
-            <span className="hover:text-white cursor-pointer transition-colors">CYBERSECURITY</span>
-            <span className="hover:text-white cursor-pointer transition-colors">AI SYSTEMS</span>
+          <div className="flex flex-wrap items-center gap-4 sm:gap-6 font-mono text-xs sm:text-sm tracking-[0.2em] uppercase text-neutral-400">
+            {(
+              [
+                { id: 'all', label: 'ALL MISSIONS' },
+                { id: 'fintech', label: 'FINTECH' },
+                { id: 'cybersecurity', label: 'CYBERSECURITY' },
+                { id: 'ai', label: 'AI SYSTEMS' },
+              ] as const
+            ).map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                aria-pressed={activeFilter === tab.id}
+                onClick={() => setActiveFilter(tab.id)}
+                className={`cursor-pointer transition-colors ${
+                  activeFilter === tab.id ? 'text-white font-semibold' : 'hover:text-white'
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
           </div>
 
 
@@ -150,7 +185,7 @@ export const ProjectUniverseScene: React.FC = () => {
 
         {/* Cinematic Compositions List */}
         <div className="project-composition-list">
-          {PROJECTS_DATA.map((project) => (
+          {filteredProjects.map((project) => (
             <ProjectPlate key={project.id} project={project} />
           ))}
         </div>

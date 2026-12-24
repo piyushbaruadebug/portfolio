@@ -91,14 +91,29 @@ const TIMELINE_DATA: TimelineYear[] = [
   },
 ];
 
+const ERA_TABS = [
+  { label: 'ALL ERAS', year: '2021' },
+  { label: '2021—2023', year: '2023' },
+  { label: '2024—2025', year: '2025' },
+  { label: '2026 CURRENT', year: '2026' },
+] as const;
+
+const getEraTabForYear = (year: string): string => {
+  if (year === '2026') return '2026 CURRENT';
+  if (year === '2024' || year === '2025') return '2024—2025';
+  return '2021—2023';
+};
+
 export const TimeJourneyScene: React.FC = () => {
   const [activeYear, setActiveYear] = useState<string>('2026');
+  const [selectedTab, setSelectedTab] = useState<string>('2026 CURRENT');
   const cardRef = useRef<HTMLDivElement>(null);
 
   const currentData =
     TIMELINE_DATA.find((t) => t.year === activeYear) || TIMELINE_DATA[TIMELINE_DATA.length - 1];
 
-  const handleSelectYear = (year: string) => {
+  const handleSelectYear = (year: string, tabLabel?: string) => {
+    setSelectedTab(tabLabel ?? getEraTabForYear(year));
     if (year === activeYear) return;
     setActiveYear(year);
     if (cardRef.current) {
@@ -129,21 +144,14 @@ export const TimeJourneyScene: React.FC = () => {
           </p>
 
           <div className="flex items-center flex-wrap gap-4 sm:gap-6 font-mono text-xs sm:text-sm tracking-[0.2em] uppercase">
-            {[
-              { label: 'ALL ERAS', year: '2021' },
-              { label: '2021—2023', year: '2023' },
-              { label: '2024—2025', year: '2025' },
-              { label: '2026 CURRENT', year: '2026' },
-            ].map((tab) => {
-              const isSelected =
-                (tab.label === '2026 CURRENT' && activeYear === '2026') ||
-                (tab.label === '2024—2025' && ['2024', '2025'].includes(activeYear)) ||
-                (tab.label === '2021—2023' && ['2021', '2022', '2023'].includes(activeYear));
+            {ERA_TABS.map((tab) => {
+              const isSelected = selectedTab === tab.label;
               return (
                 <button
                   key={tab.label}
                   type="button"
-                  onClick={() => handleSelectYear(tab.year)}
+                  aria-pressed={isSelected}
+                  onClick={() => handleSelectYear(tab.year, tab.label)}
                   className={`cursor-pointer transition-colors ${
                     isSelected ? 'text-white font-semibold' : 'text-neutral-400 hover:text-white'
                   }`}

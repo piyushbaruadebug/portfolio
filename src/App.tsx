@@ -1,4 +1,5 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
+import type Lenis from 'lenis';
 import { SmoothScroll } from './components/SmoothScroll';
 import { WebGLCanvas } from './gl/WebGLCanvas';
 import { CinematicHUD } from './components/CinematicHUD';
@@ -18,6 +19,11 @@ const SCENE_IDS = ['hero', 'education', 'universe', 'chrono', 'certificates', 'p
 
 export const App: React.FC = () => {
   const [currentScene, setCurrentScene] = useState<number>(1);
+  const lenisRef = useRef<Lenis | null>(null);
+
+  const handleLenisReady = useCallback((lenis: Lenis | null) => {
+    lenisRef.current = lenis;
+  }, []);
 
   // Active scene scroll tracker
   useEffect(() => {
@@ -40,21 +46,27 @@ export const App: React.FC = () => {
 
   const handleNavigateScene = (sceneIndex: number) => {
     const targetId = SCENE_IDS[sceneIndex - 1];
-    if (targetId) {
-      const targetEl = document.getElementById(targetId);
-      if (targetEl) {
-        targetEl.scrollIntoView({ behavior: 'smooth' });
-      }
+    if (!targetId) return;
+    const targetEl = document.getElementById(targetId);
+    if (!targetEl) return;
+    if (lenisRef.current) {
+      lenisRef.current.scrollTo(targetEl);
+    } else {
+      targetEl.scrollIntoView({ behavior: 'smooth' });
     }
   };
 
   const handleReset = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (lenisRef.current) {
+      lenisRef.current.scrollTo(0);
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
     setCurrentScene(1);
   };
 
   return (
-    <SmoothScroll>
+    <SmoothScroll onLenisReady={handleLenisReady}>
       <div className="relative min-h-screen bg-black text-white selection:bg-red-600 selection:text-white">
         {/* Unified 3D WebGL Particle & Atmosphere Canvas */}
         <WebGLCanvas currentScene={currentScene} />
