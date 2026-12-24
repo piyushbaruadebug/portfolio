@@ -157,11 +157,11 @@ export const HeroScene: React.FC = () => {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      // 1. Initial smooth entrance with semi-transparent layered look
+      // 1. Initial smooth entrance (inner .hero-subject-img handles the 0.78 opacity)
       gsap.fromTo(
         subjectRef.current,
-        { scale: 0.95, opacity: 0.78 },
-        { scale: 1, opacity: 0.78, duration: 1.2, ease: 'power2.out' }
+        { scale: 0.95, opacity: 1 },
+        { scale: 1, opacity: 1, duration: 1.2, ease: 'power2.out' }
       );
 
       // 2. SCROLL REVEAL: When user scrolls down/swipes up, slide picture LEFT to reveal the full name!
