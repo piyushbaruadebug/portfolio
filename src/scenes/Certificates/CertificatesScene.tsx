@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import {
   Award,
   ExternalLink,
@@ -11,8 +10,6 @@ import {
   ChevronRight,
 } from 'lucide-react';
 
-gsap.registerPlugin(ScrollTrigger);
-
 export interface CertificateItem {
   id: string;
   number: string;
@@ -20,7 +17,6 @@ export interface CertificateItem {
   issuer: string;
   issuerBadge: string;
   category: 'cyber' | 'ai';
-  type: string;
   date: string;
   description: string;
   skills: string[];
@@ -38,7 +34,6 @@ const CERTIFICATES_DATA: CertificateItem[] = [
     issuer: 'Thiranex',
     issuerBadge: 'MSME Accredited',
     category: 'cyber',
-    type: 'Certificate of Achievement',
     date: '27 Jul 2026 — 26 Aug 2026',
     description:
       'Certified practical internship in defensive cybersecurity, executing active network vulnerability scans, penetration diagnostics, and infrastructure security hardening.',
@@ -54,7 +49,6 @@ const CERTIFICATES_DATA: CertificateItem[] = [
     issuer: 'TATA · Forage',
     issuerBadge: 'Enterprise Defense',
     category: 'cyber',
-    type: 'Certificate of Completion',
     date: 'July 14th, 2025',
     description:
       'Enterprise security simulation executing Identity & Access Management (IAM) architectures, threat vector analysis, access governance, and platform integration.',
@@ -70,7 +64,6 @@ const CERTIFICATES_DATA: CertificateItem[] = [
     issuer: 'Anthropic',
     issuerBadge: 'AI & LLM Systems',
     category: 'ai',
-    type: 'Certificate of Completion',
     date: 'August 2026',
     description:
       'Certified mastery of Anthropic Claude LLM architecture, prompt engineering frameworks, AI safety protocols, and autonomous conversational agent orchestration.',
@@ -86,7 +79,6 @@ const CERTIFICATES_DATA: CertificateItem[] = [
     issuer: 'Deloitte · Forage',
     issuerBadge: 'Threat Forensics',
     category: 'cyber',
-    type: 'Certificate of Completion',
     date: 'July 14th, 2025',
     description:
       'Hands-on corporate simulation tackling cyber defense operations, digital forensic investigation, adversary containment, and vulnerability remediation.',
@@ -102,7 +94,6 @@ const CERTIFICATES_DATA: CertificateItem[] = [
     issuer: 'Anthropic',
     issuerBadge: 'Academic Accreditation',
     category: 'ai',
-    type: 'Certificate of Completion',
     date: 'August 2026',
     description:
       'Rigorous foundational AI literacy covering multi-modal reasoning models, ethical deployment governance, heuristic alignment, and responsible intelligence systems.',

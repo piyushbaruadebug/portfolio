@@ -9,9 +9,7 @@ gsap.registerPlugin(ScrollTrigger);
 const PROJECTS_DATA: ProjectItem[] = [
   {
     id: 'cyperflow',
-    number: '01',
     title: 'CyperFlow — Finance Checker',
-    subtitle: 'Intelligent Real-time Capital Analytics',
     year: '2026',
     category: 'FINTECH & FULL STACK',
     description:
@@ -20,15 +18,12 @@ const PROJECTS_DATA: ProjectItem[] = [
     tags: ['React', 'TypeScript', 'Tailwind', 'Vercel', 'Fintech', 'Full Stack'],
     link: 'https://cyperflow.vercel.app/',
     github: 'https://github.com/piyushbaruadebug',
-    accentColor: '#e50914',
     coordinates: '22.5726° N, 88.3639° E',
     securityRating: 'ENCRYPTION: AES-256 GCM',
   },
   {
     id: 'password-checker',
-    number: '02',
     title: 'Password Strength & Entropy Analyzer',
-    subtitle: 'Cryptographic Breach Resilience Engine',
     year: '2026',
     category: 'CYBERSECURITY UTILITY',
     description:
@@ -37,15 +32,12 @@ const PROJECTS_DATA: ProjectItem[] = [
     tags: ['Cybersecurity', 'Entropy Analysis', 'JavaScript', 'NIST Standards'],
     link: 'https://piyushbaruadebug.github.io/password-strength-checker/',
     github: 'https://github.com/piyushbaruadebug/password-strength-checker',
-    accentColor: '#e50914',
     coordinates: 'GNIT SEC LAB // 0x4F',
     securityRating: 'CRITICALITY: TIER 1 UTILITY',
   },
   {
     id: 'phishing-detector',
-    number: '03',
     title: 'Phishing Threat Defense Engine',
-    subtitle: 'Heuristic Header & Payload Analyzer',
     year: '2026',
     category: 'THREAT DEFENSE & NLP',
     description:
@@ -54,15 +46,12 @@ const PROJECTS_DATA: ProjectItem[] = [
     tags: ['Threat Defense', 'Email Security', 'Heuristics', 'NLP', 'Python'],
     link: 'https://piyushbaruadebug.github.io/phising-emails/',
     github: 'https://github.com/piyushbaruadebug/phising-emails',
-    accentColor: '#e50914',
     coordinates: 'THREAT LAB // HEURISTICS',
     securityRating: 'INTELLIGENCE: ACTIVE SHIELD',
   },
   {
     id: 'cyber-lab',
-    number: '04',
     title: 'GNIT Cybersecurity Research Lab',
-    subtitle: 'Penetration Testing & Network Forensics',
     year: '2025',
     category: 'NETWORK DEFENSE & RESEARCH',
     description:
@@ -71,15 +60,12 @@ const PROJECTS_DATA: ProjectItem[] = [
     tags: ['Kali Linux', 'Wireshark', 'Metasploit', 'Packet Analysis', 'GNIT'],
     link: 'https://github.com/piyushbaruadebug',
     github: 'https://github.com/piyushbaruadebug',
-    accentColor: '#e50914',
     coordinates: 'GNIT LABS // SECTOR 7',
     securityRating: 'CLASSIFICATION: RESEARCH DOSSIER',
   },
   {
     id: 'calc-app',
-    number: '05',
     title: 'Precision Arithmetic Web Core',
-    subtitle: 'Keyboard-Accelerated Computation',
     year: '2026',
     category: 'WEB APPLICATION',
     description:
@@ -88,7 +74,6 @@ const PROJECTS_DATA: ProjectItem[] = [
     tags: ['JavaScript', 'UI Engineering', 'Web App', 'Responsive'],
     link: 'https://piyushbaruadebug.github.io/calculator/',
     github: 'https://github.com/piyushbaruadebug/calculator',
-    accentColor: '#e50914',
     coordinates: 'LOCAL CORE // 0x01',
     securityRating: 'RUNTIME: PURE CLIENT-SIDE',
   },
