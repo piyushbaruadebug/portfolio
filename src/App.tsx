@@ -1,19 +1,42 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import React, { Suspense, lazy, useState, useEffect, useRef, useCallback } from 'react';
 import type Lenis from 'lenis';
 import { SmoothScroll } from './components/SmoothScroll';
-import { WebGLCanvas } from './gl/WebGLCanvas';
 import { CinematicHUD } from './components/CinematicHUD';
 import { CustomCursor } from './components/CustomCursor';
 import { HeroScene } from './scenes/Hero/HeroScene';
-import { EducationScene } from './scenes/Education/EducationScene';
-import { CreativeUniverseScene } from './scenes/CreativeUniverse/CreativeUniverseScene';
-import { TimeJourneyScene } from './scenes/TimeJourney/TimeJourneyScene';
-import { CertificatesScene } from './scenes/Certificates/CertificatesScene';
-import { ProjectUniverseScene } from './scenes/ProjectUniverse/ProjectUniverseScene';
-import { FinaleScene } from './scenes/Finale/FinaleScene';
 import { FloatingMusicWidget } from './components/FloatingMusicWidget';
 import './styles/index.css';
 import './styles/cinematic.css';
+
+const WebGLCanvas = lazy(() =>
+  import('./gl/WebGLCanvas').then((m) => ({ default: m.WebGLCanvas }))
+);
+const EducationScene = lazy(() =>
+  import('./scenes/Education/EducationScene').then((m) => ({ default: m.EducationScene }))
+);
+const CreativeUniverseScene = lazy(() =>
+  import('./scenes/CreativeUniverse/CreativeUniverseScene').then((m) => ({
+    default: m.CreativeUniverseScene,
+  }))
+);
+const TimeJourneyScene = lazy(() =>
+  import('./scenes/TimeJourney/TimeJourneyScene').then((m) => ({
+    default: m.TimeJourneyScene,
+  }))
+);
+const CertificatesScene = lazy(() =>
+  import('./scenes/Certificates/CertificatesScene').then((m) => ({
+    default: m.CertificatesScene,
+  }))
+);
+const ProjectUniverseScene = lazy(() =>
+  import('./scenes/ProjectUniverse/ProjectUniverseScene').then((m) => ({
+    default: m.ProjectUniverseScene,
+  }))
+);
+const FinaleScene = lazy(() =>
+  import('./scenes/Finale/FinaleScene').then((m) => ({ default: m.FinaleScene }))
+);
 
 const SCENE_IDS = ['hero', 'education', 'universe', 'chrono', 'certificates', 'projects', 'finale'] as const;
 
@@ -69,7 +92,9 @@ export const App: React.FC = () => {
     <SmoothScroll onLenisReady={handleLenisReady}>
       <div className="relative min-h-screen bg-black text-white selection:bg-red-600 selection:text-white">
         {/* Unified 3D WebGL Particle & Atmosphere Canvas */}
-        <WebGLCanvas currentScene={currentScene} />
+        <Suspense fallback={null}>
+          <WebGLCanvas currentScene={currentScene} />
+        </Suspense>
 
         {/* Custom Target Cursor */}
         <CustomCursor />
@@ -97,12 +122,14 @@ export const App: React.FC = () => {
         {/* 7 Cinematic Film Scenes */}
         <main className="relative z-10">
           <HeroScene />
-          <EducationScene />
-          <CreativeUniverseScene />
-          <TimeJourneyScene />
-          <CertificatesScene />
-          <ProjectUniverseScene />
-          <FinaleScene onResetScene={handleReset} />
+          <Suspense fallback={<div className="min-h-screen bg-black" aria-hidden="true" />}>
+            <EducationScene />
+            <CreativeUniverseScene />
+            <TimeJourneyScene />
+            <CertificatesScene />
+            <ProjectUniverseScene />
+            <FinaleScene onResetScene={handleReset} />
+          </Suspense>
         </main>
       </div>
     </SmoothScroll>

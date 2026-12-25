@@ -287,6 +287,8 @@ export const HeroScene: React.FC = () => {
             alt="Piyush Barua — Cinematic Subject"
             className="hero-subject-img"
             loading="eager"
+            fetchPriority="high"
+            decoding="async"
           />
         </div>
 
