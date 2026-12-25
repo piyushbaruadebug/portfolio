@@ -50,10 +50,7 @@ interface ToolItem {
 interface ToolCategory {
   id: string;
   name: string;
-  spec?: string;
-  efficiency?: string;
   icon: React.ComponentType<{ className?: string }>;
-  count?: string;
   featured?: boolean;
   items: ToolItem[];
 }
@@ -62,10 +59,7 @@ const TOOLKIT_CATEGORIES: ToolCategory[] = [
   {
     id: 'ai',
     name: 'AI & Machine Learning',
-    spec: 'LLM // NLP // HEURISTICS',
-    efficiency: '96% EFFICIENCY',
     icon: Lightbulb,
-    count: '7 TECHNOLOGIES',
     featured: true,
     items: [
       { name: 'LLMs', icon: Sparkles, highlighted: true },
@@ -80,10 +74,7 @@ const TOOLKIT_CATEGORIES: ToolCategory[] = [
   {
     id: 'frontend',
     name: 'Frontend',
-    spec: 'REACT // TS // VITE',
-    efficiency: '95% EFFICIENCY',
     icon: Monitor,
-    count: '7 TECHNOLOGIES',
     items: [
       { name: 'React', icon: Globe },
       { name: 'TypeScript', icon: Code2 },
@@ -97,10 +88,7 @@ const TOOLKIT_CATEGORIES: ToolCategory[] = [
   {
     id: 'backend',
     name: 'Backend',
-    spec: 'REST // API // DISTRIBUTED',
-    efficiency: '94% EFFICIENCY',
     icon: Server,
-    count: '7 TECHNOLOGIES',
     items: [
       { name: 'Node.js', icon: Server },
       { name: 'Express.js', icon: Layers },
@@ -114,10 +102,7 @@ const TOOLKIT_CATEGORIES: ToolCategory[] = [
   {
     id: 'data',
     name: 'Data & Research',
-    spec: 'SEC // FORENSICS // DATA',
-    efficiency: '92% EFFICIENCY',
     icon: Activity,
-    count: '5 TECHNOLOGIES',
     items: [
       { name: 'Python', icon: Terminal },
       { name: 'Kaggle', icon: TrendingUp },
@@ -129,10 +114,7 @@ const TOOLKIT_CATEGORIES: ToolCategory[] = [
   {
     id: 'devops',
     name: 'Dev & Deployment',
-    spec: 'CI/CD // LINUX // PIPELINES',
-    efficiency: '90% EFFICIENCY',
     icon: GitBranch,
-    count: '7 TECHNOLOGIES',
     items: [
       { name: 'Git', icon: GitBranch },
       { name: 'GitHub', icon: Github },
@@ -146,10 +128,7 @@ const TOOLKIT_CATEGORIES: ToolCategory[] = [
   {
     id: 'database',
     name: 'Database',
-    spec: 'STORAGE // SQL // RELATIONAL',
-    efficiency: '91% EFFICIENCY',
     icon: Database,
-    count: '1 TECHNOLOGY',
     items: [
       { name: 'SQL', icon: Table },
     ],
@@ -157,10 +136,7 @@ const TOOLKIT_CATEGORIES: ToolCategory[] = [
   {
     id: 'automation',
     name: 'Automation & Integration',
-    spec: 'WORKFLOWS // APIS',
-    efficiency: '89% EFFICIENCY',
     icon: Workflow,
-    count: '1 TECHNOLOGY',
     items: [
       { name: 'APIs', icon: Cpu },
     ],
