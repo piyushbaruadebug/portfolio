@@ -91,7 +91,7 @@ export const DispatchModal: React.FC<DispatchModalProps> = ({ isOpen, onClose })
       role="dialog"
       aria-modal="true"
       aria-labelledby="dispatch-modal-title"
-      className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fadeIn"
+      className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
     >
       {/* Backdrop */}
       <div
@@ -219,7 +219,7 @@ export const DispatchModal: React.FC<DispatchModalProps> = ({ isOpen, onClose })
             </div>
 
             {sent && (
-              <p className="text-green-400 font-mono text-xs animate-fadeIn">
+              <p className="text-green-400 font-mono text-xs">
                 Opening Gmail to send your message...
               </p>
             )}

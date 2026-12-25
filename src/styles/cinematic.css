@@ -251,17 +251,6 @@
   border-radius: 8px;
 }
 
-.hero-editorial-tags {
-  position: absolute;
-  inset: 0;
-  z-index: 12;
-  pointer-events: none;
-  padding: clamp(20px, 4vw, 80px);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-
 /* ----------------------------------------------------
    SCENE 2: CREATIVE UNIVERSE (TOOLS & TECHNOLOGIES)
 ---------------------------------------------------- */
@@ -303,44 +292,6 @@
 .tools-header {
   margin-bottom: 3rem;
   max-width: 60rem;
-}
-
-.tools-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: #ffffff;
-  padding: 0.35rem 0.95rem;
-  border-radius: 9999px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  margin-bottom: 1.25rem;
-  backdrop-filter: blur(12px);
-}
-
-.tools-h2 {
-  margin: 0.5rem 0 0.85rem;
-  font-family: var(--font-cinema);
-  font-size: clamp(3rem, 7vw, 5.5rem);
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  color: #ffffff;
-  line-height: 1.05;
-  text-transform: uppercase;
-}
-
-.tools-subtitle {
-  font-family: var(--font-mono);
-  font-size: clamp(0.75rem, 1.2vw, 0.875rem);
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.65);
-  line-height: 1.6;
 }
 
 .tools-card {
@@ -407,20 +358,6 @@
   font-weight: 700;
   letter-spacing: -0.01em;
   color: #ffffff;
-}
-
-.tools-card-count {
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: rgba(255, 255, 255, 0.5);
-  padding: 0.22rem 0.65rem;
-  background: rgba(255, 255, 255, 0.05);
-  border-radius: 4px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  white-space: nowrap;
 }
 
 .tools-pills-wrap {
