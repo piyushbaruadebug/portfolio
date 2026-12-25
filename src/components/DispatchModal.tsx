@@ -32,6 +32,15 @@ export const DispatchModal: React.FC<DispatchModalProps> = ({ isOpen, onClose })
     };
   }, []);
 
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, onClose]);
+
   if (!isOpen) return null;
 
   const emailAddress = 'piyushbarua9@gmail.com';
@@ -78,12 +87,17 @@ export const DispatchModal: React.FC<DispatchModalProps> = ({ isOpen, onClose })
   };
 
   return (
-    <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fadeIn">
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="dispatch-modal-title"
+      className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fadeIn"
+    >
       {/* Backdrop */}
       <div
         className="absolute inset-0 cursor-pointer"
         onClick={onClose}
-        aria-label="Close"
+        aria-hidden="true"
       />
 
       {/* Minimal Modal Box */}
@@ -92,10 +106,11 @@ export const DispatchModal: React.FC<DispatchModalProps> = ({ isOpen, onClose })
         <div className="flex items-center justify-between px-6 py-4 border-b border-neutral-900 bg-neutral-900/40">
           <div className="flex items-center gap-2 text-white font-mono text-xs uppercase tracking-wider font-medium">
             <Mail className="w-4 h-4 text-red-500" />
-            <span>SEND DISPATCH</span>
+            <span id="dispatch-modal-title">SEND DISPATCH</span>
           </div>
 
           <button
+            type="button"
             onClick={onClose}
             className="w-7 h-7 rounded-full bg-neutral-900 hover:bg-neutral-800 text-neutral-400 hover:text-white flex items-center justify-center transition-colors cursor-pointer"
             aria-label="Close modal"
@@ -158,10 +173,11 @@ export const DispatchModal: React.FC<DispatchModalProps> = ({ isOpen, onClose })
           <form onSubmit={handleSubmit} className="space-y-3.5">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="font-mono text-[11px] text-neutral-400 block mb-1">
+                <label htmlFor="dispatch-name" className="font-mono text-[11px] text-neutral-400 block mb-1">
                   Name
                 </label>
                 <input
+                  id="dispatch-name"
                   type="text"
                   required
                   value={senderName}
@@ -172,10 +188,11 @@ export const DispatchModal: React.FC<DispatchModalProps> = ({ isOpen, onClose })
               </div>
 
               <div>
-                <label className="font-mono text-[11px] text-neutral-400 block mb-1">
+                <label htmlFor="dispatch-email" className="font-mono text-[11px] text-neutral-400 block mb-1">
                   Email
                 </label>
                 <input
+                  id="dispatch-email"
                   type="email"
                   required
                   value={senderEmail}
@@ -187,10 +204,11 @@ export const DispatchModal: React.FC<DispatchModalProps> = ({ isOpen, onClose })
             </div>
 
             <div>
-              <label className="font-mono text-[11px] text-neutral-400 block mb-1">
+              <label htmlFor="dispatch-message" className="font-mono text-[11px] text-neutral-400 block mb-1">
                 Message
               </label>
               <textarea
+                id="dispatch-message"
                 required
                 rows={3}
                 value={message}
