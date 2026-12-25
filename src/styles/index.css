@@ -63,8 +63,6 @@ body {
   overflow-x: hidden;
   position: relative;
   line-height: 1.4;
-  user-select: none;
-  -webkit-user-select: none;
 }
 
 /* Typography Utility Classes */
@@ -183,4 +181,16 @@ button {
 /* Scanlines Effect - Disabled for ultra-sharp 4K clarity */
 .cinema-scanlines {
   display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .film-grain {
+    animation: none;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
