@@ -168,7 +168,7 @@
 }
 
 /* ----------------------------------------------------
-   SCENE 1: CINEMATIC HERO
+   SCENE 01: CINEMATIC HERO
 ---------------------------------------------------- */
 .scene-hero {
   position: relative;
@@ -252,7 +252,7 @@
 }
 
 /* ----------------------------------------------------
-   SCENE 2: CREATIVE UNIVERSE (TOOLS & TECHNOLOGIES)
+   SCENE 02 & 03: EDUCATION & CREATIVE UNIVERSE (CARDS & TOOLKITS)
 ---------------------------------------------------- */
 .scene-tools-universe {
   position: relative;
@@ -413,7 +413,7 @@
 }
 
 /* ----------------------------------------------------
-   SCENE 3: JOURNEY THROUGH TIME (CHRONO CLOCK)
+   SCENE 04: JOURNEY THROUGH TIME (CHRONO CLOCK)
 ---------------------------------------------------- */
 .scene-chrono {
   position: relative;
@@ -465,7 +465,7 @@
 }
 
 /* ----------------------------------------------------
-   SCENE 4: PROJECT UNIVERSE
+   SCENE 06: PROJECT UNIVERSE
 ---------------------------------------------------- */
 .scene-projects {
   position: relative;
@@ -543,7 +543,7 @@
 }
 
 /* ----------------------------------------------------
-   SCENE 5: FINALE (THE CLOSING CUT)
+   SCENE 07: FINALE (THE CLOSING CUT)
 ---------------------------------------------------- */
 .scene-finale {
   position: relative;
@@ -769,7 +769,7 @@
 }
 
 /* ==========================================================================
-   SCENE 04 // 3D CURVED HOLOGRAPHIC CERTIFICATES GALLERY (RED & BLACK)
+   SCENE 05 // 3D CURVED HOLOGRAPHIC CERTIFICATES GALLERY (RED & BLACK)
    ========================================================================== */
 .cert-gallery-section {
   position: relative;
