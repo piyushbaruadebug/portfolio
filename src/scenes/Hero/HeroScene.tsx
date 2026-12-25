@@ -319,7 +319,7 @@ export const HeroScene: React.FC = () => {
           </h2>
 
           <p className="font-mono text-xs sm:text-sm text-neutral-300 tracking-[0.18em] uppercase mb-2">
-            BASIC FULL STACK · CYBER SECURITY FROM GNIT
+            FULL STACK DEVELOPER · CYBERSECURITY @ GNIT
           </p>
 
           <div className="flex flex-wrap items-center gap-4 sm:gap-6 font-mono text-xs sm:text-sm tracking-[0.2em] uppercase text-neutral-400">
